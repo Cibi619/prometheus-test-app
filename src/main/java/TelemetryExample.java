@@ -6,7 +6,7 @@ public static void main(String[] args) throws InterruptedException {
 PrometheusMeterRegistry registry = new
 PrometheusMeterRegistry(io.micrometer.prometheus.PrometheusConfig.DEFAULT);
 Random random = new Random();
-Gauge.builder("temperature_celsius", () -> random.nextInt(20, 30))
+Gauge.builder("temperature_celsius", () -> 20 + random.nextInt(10)).description("Temperature in Celsius")
 .description("Temperature in Celsius")
 .register(registry);
 while (true) {
